@@ -1,0 +1,26 @@
+name: Portfolio browser checks
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+permissions:
+  contents: read
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm run build
+      - name: Install browser test driver
+        run: python3 -m pip install playwright==1.55.0
+      - name: Exercise layouts, case studies, and app filters
+        run: python3 tests/smoke.py
+      - name: Save viewport previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-previews
+          path: screenshots/*.png
+          retention-days: 3

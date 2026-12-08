@@ -13,7 +13,7 @@ if (plate) {
     for (const choice of switcher.querySelectorAll("button")) {
       choice.setAttribute("aria-pressed", String(choice === button));
     }
-    plate.querySelector("figcaption").textContent = button.dataset.view === "mesh"
+    plate.querySelector("figcaption .figlabel").textContent = button.dataset.view === "mesh"
       ? "Surface study / wire mesh" : "Surface study / solid relief";
   });
   const motion = matchMedia("(prefers-reduced-motion: no-preference) and (pointer: fine)");
