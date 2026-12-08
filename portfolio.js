@@ -46,3 +46,26 @@ if (filters) {
     document.querySelector("#filter-status").textContent = visible + " projects shown";
   });
 }
+
+const identityCard = document.querySelector(".identity-card");
+if (identityCard) {
+  const controls = identityCard.querySelector(".persona-controls");
+  const buttons = controls.querySelectorAll("button[data-side]");
+  const notes = identityCard.querySelectorAll("[data-note]");
+
+  function showSide(side) {
+    identityCard.dataset.side = side;
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.side === side));
+    }
+    for (const note of notes) {
+      note.hidden = note.dataset.note !== side;
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => showSide(button.dataset.side));
+  }
+  showSide(identityCard.dataset.side);
+  controls.hidden = false;
+}
