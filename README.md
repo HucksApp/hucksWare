@@ -1,6 +1,6 @@
-# Hucks · Software portfolio
+# Hucks · Software development and ethical hacking
 
-A personal portfolio for Hucks, featuring ByteForge Hive, SoftEdge Analytics, and selected software projects.
+A personal portfolio for Hucks, covering software projects, systems programming, cybersecurity, and engineering work history. The Coder / Hacker switch reuses the portrait from the original portfolio.
 
 [Visit the portfolio](https://hucksapp.github.io/hucksWare/)
 
